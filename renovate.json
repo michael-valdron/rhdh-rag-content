@@ -10,6 +10,9 @@
     "* 19-23 * * 0",
     "* 0-2 * * 1"
   ],
+  "automerge": true,
+  "automergeType": "pr",
+  "automergeStrategy": "squash",
   "baseBranchPatterns": ["/^main$/", "/^release-\\d+\\.\\d+$/"],
   "enabledManagers": [
     "github-actions",
