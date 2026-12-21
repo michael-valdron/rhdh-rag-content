@@ -10,36 +10,13 @@
     "* 19-23 * * 0",
     "* 0-2 * * 1"
   ],
+  "automerge": true,
+  "automergeType": "pr",
+  "automergeStrategy": "squash",
+  "platformAutomerge": true,
   "baseBranchPatterns": ["/^main$/", "/^release-\\d+\\.\\d+$/"],
   "enabledManagers": [
     "github-actions"
-  ],
-  "customManagers": [
-    {
-      "customType": "regex",
-      "managerFilePatterns": ["/pyproject\\.toml$/"],
-      "matchStrings": ["\"(?<depName>\\S*)\\s+@\\s+git\\+(?<packageName>\\S*)@(?<currentDigest>\\S*)\",\\n"],
-      "currentValueTemplate": "main",
-      "datasourceTemplate": "git-refs",
-      "packageNameTemplate": "{{{packageName}}}",
-      "depNameTemplate": "{{{depName}}}"
-    },
-    {
-      "customType": "regex",
-      "managerFilePatterns": ["/(M|m)akefile$/"],
-      "matchStrings": ["RHDH_DOCS_VERSION\\s+\\?\\=\\s+\"?(?<currentValue>.*)\"?\\n"],
-      "datasourceTemplate": "github-tags",
-      "packageNameTemplate": "redhat-developer/red-hat-developers-documentation-rhdh",
-      "depNameTemplate": "rhdh-docs"
-    },
-    {
-      "customType": "regex",
-      "managerFilePatterns": ["/Containerfile$/"],
-      "matchStrings": ["ARG\\s+RHDH_DOCS_VERSION\\=\"(?<currentValue>.*)\"\\n"],
-      "datasourceTemplate": "github-tags",
-      "packageNameTemplate": "redhat-developer/red-hat-developers-documentation-rhdh",
-      "depNameTemplate": "rhdh-docs"
-    }
   ],
   "packageRules": [
     {
@@ -82,7 +59,7 @@
       "enabled": false
     },
     {
-      "matchManagers": ["github-actions","pep621","custom.regex"],
+      "matchManagers": ["github-actions","pep621"],
       "matchBaseBranches": ["/^release-\\d+\\.\\d+$/"],
       "enabled": false
     },
