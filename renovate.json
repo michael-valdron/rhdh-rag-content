@@ -16,16 +16,7 @@
   "platformAutomerge": true,
   "baseBranchPatterns": ["/^main$/", "/^release-\\d+\\.\\d+$/"],
   "enabledManagers": [
-    "github-actions",
-    "custom.regex"
-  ],
-  "customManagers": [
-    {
-      "customType": "regex",
-      "managerFilePatterns": ["/^\\.github[/]workflows[/]auto-approve-rhdh-bot-prs\\.yaml$/"],
-      "matchStrings": ["# renovate: datasource=(?<datasource>github-tags) depName=(?<depName>konflux-ci/rpm-lockfile-prototype)\\s+RPM_LOCKFILE_VERSION:\\s+(?<currentValue>v\\d+\\.\\d+\\.\\d+)"],
-      "versioningTemplate": "semver"
-    }
+    "github-actions"
   ],
   "packageRules": [
     {
@@ -68,7 +59,7 @@
       "enabled": false
     },
     {
-      "matchManagers": ["github-actions","pep621","custom.regex"],
+      "matchManagers": ["github-actions","pep621"],
       "matchBaseBranches": ["/^release-\\d+\\.\\d+$/"],
       "enabled": false
     },
